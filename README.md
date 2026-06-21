@@ -126,11 +126,6 @@ The division by 2 accounts for average-case (finding the password halfway throug
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
 
 ## 🤝 Contributing
 
