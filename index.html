@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Checker — Test &amp; Improve Your Password Security</title>
+  <meta name="description" content="Check your password strength in real-time with detailed feedback, entropy analysis, and crack-time estimates. Generate secure passwords instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="backdrop-glow"></div>
+
+  <main class="container" id="main-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">🔐</span>
+        <h1>Password Checker</h1>
+      </div>
+      <p class="subtitle">Analyze your password strength in real-time</p>
+    </div>
+
+    <!-- Password Input Area -->
+    <div class="card glass" id="password-card">
+      <label for="password" class="input-label">Enter your password</label>
+      <div class="password-box">
+        <input
+          type="password"
+          id="password"
+          placeholder="Type a password to test…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="toggle-visibility" class="icon-btn" aria-label="Toggle password visibility" title="Show / Hide">
+          <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+        <button id="copy-btn" class="icon-btn" aria-label="Copy password" title="Copy">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+
+      <!-- Strength Meter -->
+      <div class="strength-section">
+        <div class="strength-header">
+          <span id="strength-label" class="strength-label">Enter a password to begin</span>
+          <span id="strength-score" class="strength-score"></span>
+        </div>
+        <div class="strength-bar-track">
+          <div id="strength-fill" class="strength-bar-fill"></div>
+        </div>
+        <div class="strength-meta">
+          <span id="crack-time" class="crack-time"></span>
+          <span id="entropy-display" class="entropy-display"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requirements Checklist -->
+    <div class="card glass" id="requirements-card">
+      <h2 class="card-title">Requirements</h2>
+      <ul id="checklist" class="checklist">
+        <li id="check-length" data-check="length">
+          <span class="check-icon"></span>
+          <span class="check-text">At least 8 characters</span>
+        </li>
+        <li id="check-lowercase" data-check="lowercase">
+          <span class="check-icon"></span>
+          <span class="check-text">One lowercase letter (a–z)</span>
+        </li>
+        <li id="check-uppercase" data-check="uppercase">
+          <span class="check-icon"></span>
+          <span class="check-text">One uppercase letter (A–Z)</span>
+        </li>
+        <li id="check-number" data-check="number">
+          <span class="check-icon"></span>
+          <span class="check-text">One digit (0–9)</span>
+        </li>
+        <li id="check-symbol" data-check="symbol">
+          <span class="check-icon"></span>
+          <span class="check-text">One special character (!@#$…)</span>
+        </li>
+        <li id="check-no-common" data-check="no-common">
+          <span class="check-icon"></span>
+          <span class="check-text">Not a common password</span>
+        </li>
+        <li id="check-no-repeat" data-check="no-repeat">
+          <span class="check-icon"></span>
+          <span class="check-text">No excessive repeats (aaa…)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Password Generator -->
+    <div class="card glass" id="generator-card">
+      <h2 class="card-title">Generate Secure Password</h2>
+      <div class="generator-controls">
+        <div class="slider-group">
+          <label for="gen-length">Length: <strong id="gen-length-value">16</strong></label>
+          <input type="range" id="gen-length" min="8" max="64" value="16" />
+        </div>
+        <div class="checkbox-row">
+          <label class="checkbox-label"><input type="checkbox" id="gen-upper" checked /> Uppercase</label>
+          <label class="checkbox-label"><input type="checkbox" id="gen-lower" checked /> Lowercase</label>
+          <label class="checkbox-label"><input type="checkbox" id="gen-digits" checked /> Digits</label>
+          <label class="checkbox-label"><input type="checkbox" id="gen-symbols" checked /> Symbols</label>
+        </div>
+      </div>
+      <button id="generate-btn" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Generate Password
+      </button>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="card glass" id="tips-card">
+      <h2 class="card-title">💡 Security Tips</h2>
+      <div class="tips-grid">
+        <div class="tip-item">
+          <span class="tip-icon">🔑</span>
+          <p>Use a unique password for every account — never reuse passwords.</p>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">📏</span>
+          <p>Longer passwords are exponentially harder to crack. Aim for 14+ characters.</p>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">🚫</span>
+          <p>Avoid personal info — names, birthdays, pet names are easily guessed.</p>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">🗝️</span>
+          <p>Consider passphrases: "correct-horse-battery-staple" is strong and memorable.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Your password never leaves your browser. All checks are 100% local.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
